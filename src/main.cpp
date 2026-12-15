@@ -18,6 +18,7 @@
 #pragma comment(lib,"d2d1")
 #pragma comment(lib,"dwrite")
 #pragma comment(lib,"user32")
+#pragma comment(lib,"advapi32")
 #pragma comment(lib,"xinput9_1_0")
 #endif
 using D2D1::Point2F; using D2D1::RectF; using D2D1::ColorF;
