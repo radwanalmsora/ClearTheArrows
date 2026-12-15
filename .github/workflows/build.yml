@@ -1,1 +1,14 @@
-
+name: build-msixvc
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: nuget install Microsoft.GDK.Windows -OutputDirectory gdk
+      - run: ./build.ps1
+        shell: pwsh
+      - uses: actions/upload-artifact@v4
+        with: { name: msixvc, path: out/ }
+      - uses: actions/upload-artifact@v4
+        with: { name: game-folder-for-testing, path: pkg/ }
